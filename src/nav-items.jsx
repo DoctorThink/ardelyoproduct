@@ -11,31 +11,31 @@ import Triloka from "./pages/Triloka.jsx";
  */
 export const navItems = [
   {
-    title: "Home",
+    title: "Beranda",
     to: "/",
     icon: <HomeIcon className="h-4 w-4" />,
     page: <Home />,
   },
   {
-    title: "About Us",
+    title: "Tentang Kami",
     to: "/about",
     icon: <InfoIcon className="h-4 w-4" />,
     page: <About />,
   },
   {
-    title: "Products",
+    title: "Produk",
     to: "/products",
     icon: <PackageIcon className="h-4 w-4" />,
     page: <Products />,
   },
   {
-    title: "Shop",
+    title: "Toko",
     to: "/shop",
     icon: <ShoppingBagIcon className="h-4 w-4" />,
     page: <Shop />,
   },
   {
-    title: "Experiment",
+    title: "Eksperimen",
     to: "/experiment",
     icon: <LightbulbIcon className="h-4 w-4" />,
     page: <Experiment />,
