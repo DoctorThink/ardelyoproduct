@@ -6,18 +6,18 @@ import { ArrowRight, Smartphone, Cpu, Shirt, Watch } from "lucide-react";
 
 const ProductCategory = ({ title, description, link, icon: Icon }) => (
   <motion.div 
-    className="mb-8 bg-black p-6 rounded-xl shadow-lg border border-white/10 backdrop-blur-lg"
+    className="mb-6 sm:mb-8 bg-black p-4 sm:p-6 rounded-xl shadow-lg border border-white/10 backdrop-blur-lg"
     whileHover={{ scale: 1.03 }}
     transition={{ duration: 0.2 }}
   >
     <div className="flex items-center justify-center mb-4">
-      <Icon className="w-16 h-16 text-white" />
+      <Icon className="w-12 h-12 sm:w-16 sm:h-16 text-white" />
     </div>
-    <h2 className="text-2xl font-bold mb-2 text-white">{title}</h2>
-    <p className="mb-4 text-gray-300">{description}</p>
-    <Link to={link} className="inline-flex items-center bg-white text-black px-4 py-2 rounded-full hover:bg-gray-200 transition-colors">
+    <h2 className="text-xl sm:text-2xl font-bold mb-2 text-white">{title}</h2>
+    <p className="mb-4 text-sm sm:text-base text-gray-300">{description}</p>
+    <Link to={link} className="inline-flex items-center bg-white text-black px-3 sm:px-4 py-1 sm:py-2 rounded-full text-sm sm:text-base hover:bg-gray-200 transition-colors">
       Pelajari Lebih Lanjut
-      <ArrowRight className="ml-2 h-4 w-4" />
+      <ArrowRight className="ml-2 h-3 w-3 sm:h-4 sm:w-4" />
     </Link>
   </motion.div>
 );
@@ -25,9 +25,9 @@ const ProductCategory = ({ title, description, link, icon: Icon }) => (
 const Products = () => {
   return (
     <Layout>
-      <div className="container mx-auto py-12 px-4 bg-black min-h-screen">
+      <div className="container mx-auto py-8 sm:py-12 px-4 bg-black min-h-screen">
         <motion.h1 
-          className="text-5xl font-bold mb-12 text-center text-white"
+          className="text-3xl sm:text-4xl md:text-5xl font-bold mb-8 sm:mb-12 text-center text-white"
           initial={{ opacity: 0, y: -20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.5 }}
@@ -36,7 +36,7 @@ const Products = () => {
         </motion.h1>
         
         <motion.div 
-          className="grid grid-cols-1 md:grid-cols-2 gap-8"
+          className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 sm:gap-8"
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ duration: 0.5, delay: 0.2 }}
@@ -49,21 +49,21 @@ const Products = () => {
           />
           
           <ProductCategory
-            title="Teknologi (Segera Hadir)"
+            title="Teknologi"
             description="Jelajahi solusi teknologi canggih yang dirancang untuk meningkatkan kehidupan sehari-hari."
             link="#"
             icon={Cpu}
           />
           
           <ProductCategory
-            title="Pakaian (Segera Hadir)"
+            title="Pakaian"
             description="Ekspresikan diri Anda dengan lini pakaian unik dan bergaya kami."
             link="#"
             icon={Shirt}
           />
           
           <ProductCategory
-            title="Aksesoris (Segera Hadir)"
+            title="Aksesoris"
             description="Lengkapi penampilan Anda dengan koleksi aksesoris inovatif kami."
             link="#"
             icon={Watch}
