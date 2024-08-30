@@ -7,17 +7,17 @@ const About = () => {
     <Layout>
       <div className="container mx-auto py-12 px-4">
         <motion.div 
-          className="flex flex-col md:flex-row bg-gray-100 p-8 rounded-lg shadow-lg"
+          className="flex flex-col md:flex-row glass p-8 rounded-lg shadow-lg"
           initial={{ opacity: 0, y: 50 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8 }}
         >
           <div className="md:w-1/2 pr-8">
-            <h1 className="text-4xl font-bold mb-6 text-black">Ardelyo Product</h1>
-            <p className="mb-4 text-gray-700">
+            <h1 className="text-4xl font-bold mb-6 text-white text-shadow">Ardelyo Product</h1>
+            <p className="mb-4 text-gray-300">
               Ardelyo Product adalah perusahaan dinamis yang berdedikasi untuk menciptakan produk dan solusi inovatif yang memberdayakan generasi muda. Didorong oleh slogan "Generasi Terbaru Berkarya", kami berkomitmen untuk menyediakan alat dan sumber daya yang dibutuhkan oleh anak muda untuk mencapai potensi penuh mereka.
             </p>
-            <p className="text-gray-700">
+            <p className="text-gray-300">
               Ardelyo Product bermimpi menciptakan dunia di mana kaum muda menjadi pendorong perubahan positif, diberdayakan oleh teknologi dan didorong oleh kreativitas. Kami percaya bahwa setiap pikiran muda memiliki potensi untuk berinovasi, berkolaborasi, dan memberikan dampak yang langgeng bagi dunia.
             </p>
           </div>
@@ -56,11 +56,17 @@ const About = () => {
 const InfoCard = ({ title, description, icon }) => (
   <motion.div
     whileHover={{ scale: 1.05 }}
-    className="bg-white p-6 rounded-lg shadow-md text-black"
+    className="glass p-6 rounded-lg shadow-md text-white"
   >
-    <div className="text-4xl mb-4">{icon}</div>
-    <h3 className="text-xl font-semibold mb-2">{title}</h3>
-    <p className="text-gray-700">{description}</p>
+    <motion.div 
+      className="text-4xl mb-4"
+      animate={{ rotate: [0, 10, 0] }}
+      transition={{ repeat: Infinity, duration: 2 }}
+    >
+      {icon}
+    </motion.div>
+    <h3 className="text-xl font-semibold mb-2 text-shadow">{title}</h3>
+    <p className="text-gray-300">{description}</p>
   </motion.div>
 );
 

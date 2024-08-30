@@ -51,12 +51,6 @@ module.exports = {
           DEFAULT: "hsl(var(--card))",
           foreground: "hsl(var(--card-foreground))",
         },
-        neon: {
-          pink: '#FF6AD5',
-          blue: '#C774E8',
-          purple: '#AD8CFF',
-          green: '#8CFFDA',
-        },
       },
       borderRadius: {
         lg: "var(--radius)",
@@ -75,15 +69,20 @@ module.exports = {
           from: { height: "var(--radix-accordion-content-height)" },
           to: { height: "0" },
         },
-        glow: {
+        float: {
+          '0%, 100%': { transform: 'translateY(0)' },
+          '50%': { transform: 'translateY(-10px)' },
+        },
+        pulse: {
           '0%, 100%': { opacity: 1 },
           '50%': { opacity: 0.5 },
-        }
+        },
       },
       animation: {
         "accordion-down": "accordion-down 0.2s ease-out",
         "accordion-up": "accordion-up 0.2s ease-out",
-        'glow': 'glow 2s ease-in-out infinite',
+        'float': 'float 3s ease-in-out infinite',
+        'pulse': 'pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite',
       },
       backdropFilter: {
         'none': 'none',
@@ -96,11 +95,14 @@ module.exports = {
     function ({ addUtilities }) {
       const newUtilities = {
         '.glass': {
-          background: 'rgba(255, 255, 255, 0.25)',
+          background: 'rgba(255, 255, 255, 0.1)',
           'backdrop-filter': 'blur(10px)',
           '-webkit-backdrop-filter': 'blur(10px)',
           'border-radius': '10px',
           border: '1px solid rgba(255, 255, 255, 0.18)',
+        },
+        '.text-shadow': {
+          'text-shadow': '0 0 10px rgba(255, 255, 255, 0.5)',
         },
       }
       addUtilities(newUtilities)

@@ -8,16 +8,16 @@ const Layout = ({ children }) => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
 
   return (
-    <div className="flex flex-col min-h-screen bg-gradient-to-b from-gray-900 to-black text-white">
+    <div className="flex flex-col min-h-screen bg-black text-white">
       <header className="bg-transparent backdrop-blur-md py-4 sticky top-0 z-50">
         <nav className="container mx-auto px-4">
           <div className="flex justify-between items-center">
-            <Link to="/" className="text-2xl font-bold text-neon-blue">Ardelyo Product</Link>
+            <Link to="/" className="text-2xl font-bold text-white text-shadow">Ardelyo Product</Link>
             <div className="md:hidden">
               <motion.button
                 whileTap={{ scale: 0.95 }}
                 onClick={() => setIsMenuOpen(!isMenuOpen)}
-                className="text-neon-blue"
+                className="text-white"
               >
                 {isMenuOpen ? <X size={24} /> : <Menu size={24} />}
               </motion.button>
@@ -25,7 +25,7 @@ const Layout = ({ children }) => {
             <ul className="hidden md:flex space-x-6">
               {navItems.map((item) => (
                 <motion.li key={item.to} whileHover={{ scale: 1.1 }}>
-                  <Link to={item.to} className="text-neon-blue hover:text-neon-pink transition-colors duration-300">
+                  <Link to={item.to} className="text-white hover:text-gray-300 transition-colors duration-300 text-shadow">
                     {item.title}
                   </Link>
                 </motion.li>
@@ -48,7 +48,7 @@ const Layout = ({ children }) => {
                   >
                     <Link
                       to={item.to}
-                      className="block py-2 text-neon-blue hover:text-neon-pink transition-colors duration-300"
+                      className="block py-2 text-white hover:text-gray-300 transition-colors duration-300 text-shadow"
                       onClick={() => setIsMenuOpen(false)}
                     >
                       {item.title}
@@ -76,13 +76,13 @@ const Layout = ({ children }) => {
               target="_blank" 
               rel="noopener noreferrer"
               whileHover={{ scale: 1.2 }}
-              className="text-neon-pink"
+              className="text-white"
             >
               <img src="/instagram-icon.svg" alt="Instagram" className="h-6 w-6 invert" />
             </motion.a>
           </div>
-          <p className="mb-2 text-neon-blue">ardelyoproduct@gmail.com</p>
-          <p className="text-neon-green">&copy; Ardelyo Products 2024</p>
+          <p className="mb-2 text-white text-shadow">ardelyoproduct@gmail.com</p>
+          <p className="text-gray-400">&copy; Ardelyo Products 2024</p>
         </div>
       </footer>
     </div>
