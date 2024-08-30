@@ -1,31 +1,44 @@
 import React from "react";
 import Layout from "../components/Layout";
 import { motion } from "framer-motion";
+import { Zap, Globe, Heart } from "lucide-react";
 
 const About = () => {
   return (
     <Layout>
-      <div className="container mx-auto py-12 px-4">
+      <div className="container mx-auto py-12 px-4 bg-black text-white">
         <motion.div 
-          className="flex flex-col md:flex-row glass p-8 rounded-lg shadow-lg"
+          className="flex flex-col md:flex-row glass p-8 rounded-2xl shadow-2xl border border-white/20 backdrop-blur-lg"
           initial={{ opacity: 0, y: 50 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8 }}
         >
           <div className="md:w-1/2 pr-8">
-            <h1 className="text-4xl font-bold mb-6 text-white text-shadow">Ardelyo Product</h1>
-            <p className="mb-4 text-gray-300">
-              Ardelyo Product adalah perusahaan dinamis yang berdedikasi untuk menciptakan produk dan solusi inovatif yang memberdayakan generasi muda. Didorong oleh slogan "Generasi Terbaru Berkarya", kami berkomitmen untuk menyediakan alat dan sumber daya yang dibutuhkan oleh anak muda untuk mencapai potensi penuh mereka.
+            <h1 className="text-5xl font-bold mb-6 bg-clip-text text-transparent bg-gradient-to-r from-blue-400 to-purple-600">Ardelyo Product</h1>
+            <p className="mb-4 text-gray-300 leading-relaxed">
+              Ardelyo Product adalah perusahaan visioner yang mendedikasikan diri untuk menciptakan solusi inovatif yang memberdayakan generasi muda. Dengan slogan "Generasi Terbaru Berkarya", kami berkomitmen untuk menyediakan teknologi canggih yang memungkinkan anak muda mencapai potensi penuh mereka di era digital.
             </p>
-            <p className="text-gray-300">
-              Ardelyo Product bermimpi menciptakan dunia di mana kaum muda menjadi pendorong perubahan positif, diberdayakan oleh teknologi dan didorong oleh kreativitas. Kami percaya bahwa setiap pikiran muda memiliki potensi untuk berinovasi, berkolaborasi, dan memberikan dampak yang langgeng bagi dunia.
+            <p className="text-gray-300 leading-relaxed">
+              Kami membayangkan masa depan di mana setiap ide brilian dapat diwujudkan melalui teknologi. Ardelyo Product berdiri di garis depan revolusi ini, memadukan kreativitas dengan inovasi untuk membentuk dunia yang lebih baik.
             </p>
           </div>
-          <div className="md:w-1/2 mt-8 md:mt-0">
+          <div className="md:w-1/2 mt-8 md:mt-0 relative">
+            <motion.div 
+              className="absolute inset-0 bg-gradient-to-br from-blue-500 to-purple-600 rounded-2xl opacity-20"
+              animate={{ 
+                scale: [1, 1.05, 1],
+                rotate: [0, 5, -5, 0]
+              }}
+              transition={{ 
+                duration: 10, 
+                repeat: Infinity,
+                repeatType: "reverse"
+              }}
+            />
             <motion.img 
               src="/vision-image.jpg" 
               alt="Visi Ardelyo" 
-              className="w-full h-auto rounded-lg shadow-md"
+              className="w-full h-full object-cover rounded-2xl shadow-2xl relative z-10"
               whileHover={{ scale: 1.05 }}
               transition={{ duration: 0.3 }}
             />
@@ -34,18 +47,18 @@ const About = () => {
         <div className="mt-16 grid grid-cols-1 md:grid-cols-3 gap-8">
           <InfoCard
             title="Misi Kami"
-            description="Memberdayakan pikiran muda dengan alat dan solusi inovatif yang membuka kreativitas mereka dan mendorong perubahan positif."
-            icon="🚀"
+            description="Memberdayakan generasi muda dengan teknologi mutakhir, membuka pintu kreativitas tanpa batas."
+            icon={<Zap className="w-10 h-10" />}
           />
           <InfoCard
             title="Visi Kami"
-            description="Dunia di mana teknologi menjadi katalis pemberdayaan pemuda, memungkinkan setiap anak muda mengubah ide mereka menjadi kenyataan."
-            icon="🌟"
+            description="Menciptakan ekosistem global di mana inovasi teknologi menjadi kunci pemberdayaan dan perubahan positif."
+            icon={<Globe className="w-10 h-10" />}
           />
           <InfoCard
             title="Nilai-Nilai Kami"
-            description="Inovasi, Pemberdayaan, Keberlanjutan, dan Kreativitas adalah inti dari segala yang kami lakukan."
-            icon="💖"
+            description="Inovasi tanpa henti, pemberdayaan inklusif, keberlanjutan, dan kreativitas tanpa batas."
+            icon={<Heart className="w-10 h-10" />}
           />
         </div>
       </div>
@@ -56,16 +69,23 @@ const About = () => {
 const InfoCard = ({ title, description, icon }) => (
   <motion.div
     whileHover={{ scale: 1.05 }}
-    className="glass p-6 rounded-lg shadow-md text-white"
+    className="glass p-6 rounded-xl shadow-2xl border border-white/20 backdrop-blur-lg"
   >
     <motion.div 
-      className="text-4xl mb-4"
-      animate={{ rotate: [0, 10, 0] }}
-      transition={{ repeat: Infinity, duration: 2 }}
+      className="text-blue-400 mb-4"
+      animate={{ 
+        y: [0, -10, 0],
+        rotate: [0, 5, -5, 0]
+      }}
+      transition={{ 
+        duration: 5, 
+        repeat: Infinity,
+        repeatType: "reverse"
+      }}
     >
       {icon}
     </motion.div>
-    <h3 className="text-xl font-semibold mb-2 text-shadow">{title}</h3>
+    <h3 className="text-2xl font-semibold mb-2 bg-clip-text text-transparent bg-gradient-to-r from-blue-400 to-purple-600">{title}</h3>
     <p className="text-gray-300">{description}</p>
   </motion.div>
 );
