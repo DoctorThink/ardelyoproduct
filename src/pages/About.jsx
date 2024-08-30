@@ -42,14 +42,9 @@ const About = () => {
             className="glass p-12 rounded-3xl shadow-2xl border border-white/20 backdrop-blur-lg relative overflow-hidden"
           >
             <BubbleBackground />
-            <motion.h1
-              initial={{ opacity: 0, y: -20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.2, duration: 0.8 }}
-              className="text-7xl font-bold mb-8 bg-clip-text text-transparent bg-gradient-to-r from-white via-gray-300 to-gray-500 animate-glow"
-            >
+            <h1 className="text-7xl font-bold mb-8 bg-clip-text text-transparent bg-gradient-to-r from-white to-gray-500">
               Ardelyo Product
-            </motion.h1>
+            </h1>
             <motion.p
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
@@ -115,8 +110,8 @@ const About = () => {
 
 const BubbleBackground = () => (
   <>
-    {[...Array(20)].map((_, index) => (
-      <motion.div
+    {[...Array(10)].map((_, index) => (
+      <div
         key={index}
         className="absolute rounded-full mix-blend-overlay filter blur-xl opacity-10"
         style={{
@@ -125,17 +120,6 @@ const BubbleBackground = () => (
           top: `${Math.random() * 100}%`,
           left: `${Math.random() * 100}%`,
           background: `radial-gradient(circle, rgba(255,255,255,0.8) 0%, rgba(255,255,255,0) 70%)`,
-        }}
-        animate={{
-          scale: [1, 1.2, 1],
-          opacity: [0.1, 0.2, 0.1],
-          x: [0, Math.random() * 40 - 20, 0],
-          y: [0, Math.random() * 40 - 20, 0],
-        }}
-        transition={{
-          duration: Math.random() * 5 + 5,
-          repeat: Infinity,
-          repeatType: "reverse",
         }}
       />
     ))}
