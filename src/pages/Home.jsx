@@ -2,18 +2,24 @@ import React from "react";
 import { Link } from "react-router-dom";
 import Layout from "../components/Layout";
 import { motion } from "framer-motion";
+import { ArrowRight, Zap, Leaf, Lightbulb } from "lucide-react";
 
 const Home = () => {
   return (
     <Layout>
       <div className="flex flex-col items-center justify-center min-h-screen text-center p-4 bg-black">
         <motion.div
-          initial={{ opacity: 0, y: -50 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8 }}
-          className="glass p-8 rounded-lg shadow-lg max-w-3xl w-full"
+          initial={{ opacity: 0, scale: 0.9 }}
+          animate={{ opacity: 1, scale: 1 }}
+          transition={{ duration: 0.5 }}
+          className="glass p-8 rounded-2xl shadow-2xl max-w-4xl w-full border border-white/10"
         >
-          <h1 className="text-4xl md:text-6xl font-bold mb-4 text-white animate-pulse text-shadow">ArdelyoPlus</h1>
+          <h1 className="text-5xl md:text-7xl font-bold mb-4 text-white">
+            <span className="bg-clip-text text-transparent bg-gradient-to-r from-white to-gray-500">
+              Ardelyo
+            </span>
+            <span className="text-white">Plus</span>
+          </h1>
           <p className="text-xl md:text-2xl mb-8 text-gray-300">Generasi Terbaru Berkarya</p>
           <motion.div
             whileHover={{ scale: 1.05 }}
@@ -21,9 +27,10 @@ const Home = () => {
           >
             <Link
               to="/products"
-              className="bg-white text-black px-8 py-3 rounded-full text-lg font-semibold hover:bg-gray-200 transition-colors shadow-lg hover:shadow-xl inline-block"
+              className="bg-white text-black px-8 py-3 rounded-full text-lg font-semibold hover:bg-gray-200 transition-colors shadow-lg hover:shadow-xl inline-flex items-center"
             >
               Jelajahi Produk Kami
+              <ArrowRight className="ml-2 h-5 w-5" />
             </Link>
           </motion.div>
         </motion.div>
@@ -31,17 +38,17 @@ const Home = () => {
           <InfoCard
             title="Aplikasi Inovatif"
             description="Temukan aplikasi canggih kami yang dirancang untuk memberdayakan generasi berikutnya."
-            icon="🚀"
+            icon={<Zap className="h-8 w-8 text-white" />}
           />
           <InfoCard
             title="Teknologi Berkelanjutan"
             description="Jelajahi solusi teknologi ramah lingkungan kami untuk masa depan yang lebih cerah."
-            icon="🌱"
+            icon={<Leaf className="h-8 w-8 text-white" />}
           />
           <InfoCard
             title="Pemberdayaan Kreatif"
             description="Lepaskan potensi Anda dengan alat dan sumber daya kami untuk inovator muda."
-            icon="💡"
+            icon={<Lightbulb className="h-8 w-8 text-white" />}
           />
         </div>
       </div>
@@ -51,17 +58,18 @@ const Home = () => {
 
 const InfoCard = ({ title, description, icon }) => (
   <motion.div
-    whileHover={{ scale: 1.05 }}
-    className="glass p-6 rounded-lg shadow-md text-white"
+    whileHover={{ scale: 1.03 }}
+    className="glass p-6 rounded-xl shadow-lg text-white border border-white/10 backdrop-blur-lg"
   >
     <motion.div 
-      className="text-4xl mb-4"
-      animate={{ y: [0, -10, 0] }}
-      transition={{ repeat: Infinity, duration: 2 }}
+      className="mb-4"
+      initial={{ rotate: 0 }}
+      animate={{ rotate: 360 }}
+      transition={{ duration: 20, repeat: Infinity, ease: "linear" }}
     >
       {icon}
     </motion.div>
-    <h3 className="text-xl font-semibold mb-2 text-white text-shadow">{title}</h3>
+    <h3 className="text-xl font-semibold mb-2 text-white">{title}</h3>
     <p className="text-gray-300">{description}</p>
   </motion.div>
 );
