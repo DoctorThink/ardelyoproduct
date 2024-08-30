@@ -13,37 +13,37 @@ export const navItems = [
   {
     title: "Beranda",
     to: "/",
-    icon: <HomeIcon className="h-4 w-4" />,
+    icon: <HomeIcon className="h-5 w-5 text-neon-blue" />,
     page: <Home />,
   },
   {
     title: "Tentang Kami",
     to: "/about",
-    icon: <InfoIcon className="h-4 w-4" />,
+    icon: <InfoIcon className="h-5 w-5 text-neon-pink" />,
     page: <About />,
   },
   {
     title: "Produk",
     to: "/products",
-    icon: <PackageIcon className="h-4 w-4" />,
+    icon: <PackageIcon className="h-5 w-5 text-neon-green" />,
     page: <Products />,
   },
   {
     title: "Toko",
     to: "/shop",
-    icon: <ShoppingBagIcon className="h-4 w-4" />,
+    icon: <ShoppingBagIcon className="h-5 w-5 text-neon-purple" />,
     page: <Shop />,
   },
   {
     title: "Eksperimen",
     to: "/experiment",
-    icon: <LightbulbIcon className="h-4 w-4" />,
+    icon: <LightbulbIcon className="h-5 w-5 text-neon-blue" />,
     page: <Experiment />,
   },
   {
     title: "Triloka",
     to: "/triloka",
-    icon: <LeafIcon className="h-4 w-4" />,
+    icon: <LeafIcon className="h-5 w-5 text-neon-green" />,
     page: <Triloka />,
   },
 ];

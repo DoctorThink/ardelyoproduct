@@ -6,23 +6,28 @@ import { motion } from "framer-motion";
 const Home = () => {
   return (
     <Layout>
-      <div className="flex flex-col items-center justify-center min-h-screen text-center p-4 bg-white">
+      <div className="flex flex-col items-center justify-center min-h-screen text-center p-4 bg-gradient-to-b from-gray-900 to-black">
         <motion.div
           initial={{ opacity: 0, y: -50 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8 }}
-          className="bg-gray-100 p-8 rounded-lg shadow-lg"
+          className="glass p-8 rounded-lg shadow-lg max-w-3xl w-full"
         >
-          <h1 className="text-4xl md:text-6xl font-bold mb-4 text-black">ArdelyoPlus</h1>
-          <p className="text-xl md:text-2xl mb-8 text-gray-700">Generasi Terbaru Berkarya</p>
-          <Link
-            to="/products"
-            className="bg-black text-white px-8 py-3 rounded-full text-lg font-semibold hover:bg-gray-800 transition-colors shadow-lg hover:shadow-xl transform hover:scale-105 transition-transform duration-300"
+          <h1 className="text-4xl md:text-6xl font-bold mb-4 text-neon-blue animate-glow">ArdelyoPlus</h1>
+          <p className="text-xl md:text-2xl mb-8 text-neon-pink">Generasi Terbaru Berkarya</p>
+          <motion.div
+            whileHover={{ scale: 1.05 }}
+            whileTap={{ scale: 0.95 }}
           >
-            Jelajahi Produk Kami
-          </Link>
+            <Link
+              to="/products"
+              className="bg-neon-blue text-black px-8 py-3 rounded-full text-lg font-semibold hover:bg-neon-pink transition-colors shadow-lg hover:shadow-xl inline-block"
+            >
+              Jelajahi Produk Kami
+            </Link>
+          </motion.div>
         </motion.div>
-        <div className="mt-16 grid grid-cols-1 md:grid-cols-3 gap-8">
+        <div className="mt-16 grid grid-cols-1 md:grid-cols-3 gap-8 max-w-6xl w-full">
           <InfoCard
             title="Aplikasi Inovatif"
             description="Temukan aplikasi canggih kami yang dirancang untuk memberdayakan generasi berikutnya."
@@ -47,11 +52,17 @@ const Home = () => {
 const InfoCard = ({ title, description, icon }) => (
   <motion.div
     whileHover={{ scale: 1.05 }}
-    className="bg-gray-100 p-6 rounded-lg shadow-md text-black"
+    className="glass p-6 rounded-lg shadow-md text-white"
   >
-    <div className="text-4xl mb-4">{icon}</div>
-    <h3 className="text-xl font-semibold mb-2">{title}</h3>
-    <p className="text-gray-700">{description}</p>
+    <motion.div 
+      className="text-4xl mb-4"
+      animate={{ rotate: [0, 10, 0] }}
+      transition={{ repeat: Infinity, duration: 2 }}
+    >
+      {icon}
+    </motion.div>
+    <h3 className="text-xl font-semibold mb-2 text-neon-green">{title}</h3>
+    <p className="text-neon-blue">{description}</p>
   </motion.div>
 );
 
